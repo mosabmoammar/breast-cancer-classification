@@ -296,4 +296,8 @@ the model is fitted on.
 - `num_workers=0` in the DataLoaders (no worker processes).
 - All hyperparameters in `config/config.yaml`, loaded into frozen
   dataclasses and validated at start-up ([`config.py`](../src/bcd/config.py)).
-- Exact library versions are pinned in `requirements.txt`.
+- The exact library versions behind the committed results (Python 3.14) are
+  pinned in `requirements-lock.txt`. `requirements.txt` sets only minimum
+  versions, so the project also installs on other Python versions. It is tested
+  on Python 3.10-3.15, and the minimums are verified versions: on Python 3.10
+  they pass all tests and reproduce the committed results exactly.

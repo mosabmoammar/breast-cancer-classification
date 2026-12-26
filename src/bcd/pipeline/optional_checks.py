@@ -56,11 +56,16 @@ def sklearn_sanity_check(results: ExperimentResults, cfg: Config) -> pd.DataFram
     """
     data = results.data
     thr = cfg.training.threshold
+    # scikit-learn 1.10 deprecated C (removed in 1.14) in favour of the equivalent
+    # alpha = 1 / C, which older releases do not have: pass whichever one exists.
+    C = cfg.optional.sklearn_lr_C
+    has_alpha = "alpha" in LogisticRegression().get_params()
+    l2_strength = {"alpha": 1 / C} if has_alpha else {"C": C}
     rows = []
     for stage in STAGES:
         X_fit, y_fit = data.training_set(stage)
         sk = LogisticRegression(
-            C=cfg.optional.sklearn_lr_C,
+            **l2_strength,
             max_iter=cfg.optional.sklearn_lr_max_iter,
             random_state=cfg.seed,
         )

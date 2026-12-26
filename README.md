@@ -17,16 +17,20 @@ precision are reported next to it.
 
 ---
 
-## Setup (Windows, PowerShell, Python 3.14)
+## Setup (Windows, PowerShell, Python 3.10 or newer)
+
+The project is tested on Python 3.10-3.15: on each version all tests pass and the
+result tables are identical to the committed ones. A newer Python release may have
+to wait until every library publishes wheels for it.
 
 From the project root:
 
 ```powershell
-# 1. Confirm Python 3.14 is available
-py -3.14 --version
+# 1. Check the installed Python (3.10 or newer)
+py --version
 
 # 2. Create and activate the virtual environment
-py -3.14 -m venv .venv
+py -m venv .venv
 .venv\Scripts\Activate.ps1
 # If activation is blocked:
 #   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
@@ -39,7 +43,7 @@ pip install -r requirements.txt --extra-index-url https://download.pytorch.org/w
 pip install -e . --no-deps
 
 # 5. Register the venv as a Jupyter kernel for the notebook
-python -m ipykernel install --user --name bcd-venv --display-name "Python 3.14 (bcd .venv)"
+python -m ipykernel install --user --name bcd-venv --display-name "Python (bcd .venv)"
 ```
 
 The extra index URL in step 3 is PyTorch's official wheel index. It provides the
@@ -48,8 +52,19 @@ all this project needs.
 
 ## Dependencies
 
-All versions are pinned in [`requirements.txt`](requirements.txt). All of them
-provide Python 3.14 wheels for Windows.
+There are two requirements files:
+
+- [`requirements.txt`](requirements.txt) is the one to use normally. It sets only
+  minimum versions, so pip picks the newest releases that support the installed
+  Python. The minimums are verified versions: installed exactly, on Python 3.10,
+  they pass all tests and reproduce the committed results.
+- [`requirements-lock.txt`](requirements-lock.txt) lists the exact versions that
+  produced the committed results on Python 3.14. Use it, with Python 3.14, to
+  recreate that environment. In step 3, install it instead:
+
+  ```powershell
+  pip install -r requirements-lock.txt --extra-index-url https://download.pytorch.org/whl/cpu
+  ```
 
 | Library | Used for |
 | --- | --- |
@@ -81,7 +96,7 @@ figures and the answers to the brief's questions:
 jupyter notebook notebooks/breast_cancer_classification.ipynb
 ```
 
-Select the kernel **"Python 3.14 (bcd .venv)"**. To re-execute the notebook
+Select the kernel **"Python (bcd .venv)"**. To re-execute the notebook
 non-interactively and save it with its outputs:
 
 ```powershell
@@ -132,7 +147,8 @@ breast-cancer-classification/
 ├── tests/                        # pytest suite
 ├── pyproject.toml                # makes src/bcd installable (pip install -e .)
 ├── README.md
-└── requirements.txt              # pinned dependencies
+├── requirements-lock.txt         # exact versions behind the committed results
+└── requirements.txt              # verified minimum versions (Python 3.10-3.15)
 ```
 
 ## Results

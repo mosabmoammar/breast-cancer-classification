@@ -1,14 +1,19 @@
-# Pinned versions verified to install and import on Python 3.14 (Windows, x64).
-# torch is the CPU-only build; install with:
+# Minimum versions: the oldest ones verified in a clean environment. All 19 tests
+# pass and outputs/results/ match the committed files exactly, both on Python 3.10
+# at these exact minimums and on Python 3.10-3.15 with the newest releases.
+# Lower minimums were tried and failed: pytest 6.2.5 breaks with the anyio pytest
+# plugin that jupyter pulls in, and torch 1.11 changes the ANN results.
+# The exact versions behind the committed results are in requirements-lock.txt.
+# Install with (the extra index provides the CPU-only build of torch):
 #   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
-numpy==2.5.4
-pandas==3.1.1
-scikit-learn==1.9.1
-imbalanced-learn==0.14.2
-torch==2.15.0+cpu
-matplotlib==3.11.2
-seaborn==0.13.2
-pyyaml==6.0.3
-jupyter==1.1.1
-ipykernel==7.4.0
-pytest==9.2.0
+numpy>=2.2.6
+pandas>=2.3.3
+scikit-learn>=1.7.2
+imbalanced-learn>=0.14.2
+torch>=2.14.1
+matplotlib>=3.10.9
+seaborn>=0.13.2
+pyyaml>=6.0.3
+jupyter>=1.1.1
+ipykernel>=7.3.0
+pytest>=9.2.0

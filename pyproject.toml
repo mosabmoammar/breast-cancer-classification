@@ -1,7 +1,8 @@
 # Minimal packaging file. Its only job is to make the `bcd` package (in src/)
 # importable from the notebook, the CLI script and the tests via
 # `pip install -e .`, so no file needs to manipulate sys.path.
-# Pinned dependencies live in requirements.txt.
+# Dependencies live in requirements.txt (minimum versions) and
+# requirements-lock.txt (the exact versions behind the committed results).
 
 [build-system]
 requires = ["setuptools>=61"]
@@ -11,7 +12,8 @@ build-backend = "setuptools.build_meta"
 name = "bcd"
 version = "1.0.0"
 description = "Breast cancer diagnosis: logistic regression vs ANN, with and without SMOTE"
-requires-python = ">=3.14"
+# 3.10 is the lowest Python version the project is tested on.
+requires-python = ">=3.10"
 
 [tool.setuptools.packages.find]
 where = ["src"]
