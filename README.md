@@ -1,5 +1,7 @@
 # Breast Cancer Diagnosis: Logistic Regression vs ANN, before and after SMOTE
 
+**Project video:** [Watch the recording](https://drive.google.com/file/d/1lyXwWubXECy3JT2n5ys_ti8h8XcJ3OA_/view?usp=sharing)
+
 Binary classification of breast tumours as **malignant** or **benign** from 30
 cell-nucleus measurements (Breast Cancer Wisconsin (Diagnostic) dataset, 569
 samples). Two models, a logistic regression baseline and a small Multilayer
